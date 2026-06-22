@@ -73,4 +73,12 @@ public class OrderResponse {
     public void setItems(List<OrderItemDTO> items) {
         this.items = items;
     }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 }

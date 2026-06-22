@@ -46,4 +46,18 @@ public class OrderController {
         List<OrderResponse> response = orderService.getOrderHistory(userId);
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping
+    public ResponseEntity<List<OrderResponse>> getAllOrders() {
+        return ResponseEntity.ok(orderService.getAllOrders());
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<java.util.Map<String, String>> health() {
+        return ResponseEntity.ok(java.util.Map.of(
+                "status", "UP",
+                "service", "microservicio-ventas",
+                "port", "8082"
+        ));
+    }
 }

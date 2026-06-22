@@ -79,4 +79,10 @@ public class OrderService {
                 .map(OrderResponse::new)
                 .collect(Collectors.toList());
     }
+
+    public List<OrderResponse> getAllOrders() {
+        return orderRepository.findAll().stream()
+                .map(OrderResponse::new)
+                .collect(Collectors.toList());
+    }
 }
